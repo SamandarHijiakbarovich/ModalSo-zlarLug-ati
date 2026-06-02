@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ModalLugat.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:ModalLugat.Models"
+    Style="{StaticResource PageStyle}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ===== Header ===== -->
+        <Grid Grid.Row="0" Padding="20,12,20,8" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
+            <Border Grid.Column="0" WidthRequest="42" HeightRequest="42"
+                    BackgroundColor="{StaticResource Blue}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 13" VerticalOptions="Center">
+                <Label Text="M" TextColor="White" FontFamily="Bricolage" FontSize="22"
+                       FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1" Spacing="-1" VerticalOptions="Center">
+                <Label Text="Modal So'zlar lug'ati" FontFamily="Bricolage" FontSize="18" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                <Label Text="O'zbek tili modal so'zlari" FontFamily="Onest" FontSize="11.5"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+            </VerticalStackLayout>
+            <Border Grid.Column="2" WidthRequest="42" HeightRequest="42" VerticalOptions="Center"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                    Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                    StrokeShape="RoundRectangle 14">
+                <Label x:Name="ThemeIcon" FontFamily="MaterialIcons" FontSize="20"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText2}, Dark={StaticResource DarkText2}}"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnToggleTheme" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <!-- ===== Scroll content ===== -->
+        <ScrollView Grid.Row="1" Padding="0,4,0,16">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Search -->
+                <Border Margin="20,4,20,0" Padding="15,4"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                        Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                        StrokeShape="RoundRectangle 16">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Label Grid.Column="0" FontFamily="MaterialIcons" FontSize="19" Text="&#xe8b6;"
+                               VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                        <Entry Grid.Column="1" x:Name="SearchEntry" Placeholder="So'z qidiring…"
+                               FontFamily="Onest" FontSize="15" TextChanged="OnSearchChanged"
+                               TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
+                               PlaceholderColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                    </Grid>
+                </Border>
+
+                <!-- ===== SEARCH RESULTS ===== -->
+                <VerticalStackLayout x:Name="ResultsSection" IsVisible="False" Padding="20,18,20,0" Spacing="13">
+                    <Label x:Name="ResultsTitle" Style="{StaticResource SectionTitle}" />
+                    <CollectionView x:Name="ResultsList" SelectionMode="Single"
+                                    SelectionChanged="OnWordSelected" ItemSizingStrategy="MeasureFirstItem">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Word">
+                                <Grid Padding="0,0,0,9">
+                                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                                            Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                                            StrokeShape="RoundRectangle 16" Padding="15,13">
+                                        <Grid ColumnDefinitions="44,*,Auto,Auto" ColumnSpacing="13">
+                                            <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
+                                                    BackgroundColor="{Binding BadgeColor}" StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 13">
+                                                <Label Text="{Binding FirstLetter}" TextColor="White" FontFamily="Bricolage"
+                                                       FontSize="18" FontAttributes="Bold"
+                                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                                                <Label Text="{Binding W}" FontFamily="Bricolage" FontSize="16.5" FontAttributes="Bold"
+                                                       TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                                                <Label Text="{Binding Def}" FontFamily="Onest" FontSize="13" LineBreakMode="TailTruncation" MaxLines="1"
+                                                       TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2" FontFamily="MaterialIcons" FontSize="20" VerticalOptions="Center"
+                                                   Text="{Binding IsFavorite, Converter={StaticResource FavGlyph}}"
+                                                   TextColor="{Binding IsFavorite, Converter={StaticResource FavColor}}">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnHeartTapped" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
+                                            <Label Grid.Column="3" FontFamily="MaterialIcons" FontSize="18" Text="&#xe5cc;" VerticalOptions="Center"
+                                                   TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Label x:Name="EmptyResults" IsVisible="False" Style="{StaticResource Muted}"
+                           Text="Hech narsa topilmadi. Boshqa so'zni sinab ko'ring." HorizontalTextAlignment="Center" Margin="0,30" />
+                </VerticalStackLayout>
+
+                <!-- ===== BROWSE (daily + categories + recommended) ===== -->
+                <VerticalStackLayout x:Name="BrowseSection" Spacing="0">
+
+                    <!-- Daily word card -->
+                    <Border Margin="20,18,20,0" StrokeThickness="0" StrokeShape="RoundRectangle 24">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#1E3A8A" Offset="0.0" />
+                                <GradientStop Color="#2D54C8" Offset="0.55" />
+                                <GradientStop Color="#15803D" Offset="1.3" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnDailyTapped" />
+                        </Border.GestureRecognizers>
+                        <Grid Padding="22,20" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+                            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="✦  KUNLIK SO'Z" FontFamily="Onest" FontSize="11"
+                                       FontAttributes="Bold" CharacterSpacing="1.5" TextColor="#D9E2F7" VerticalOptions="Center" />
+                                <Border Grid.Column="1" WidthRequest="44" HeightRequest="44" BackgroundColor="#33FFFFFF"
+                                        StrokeThickness="0" StrokeShape="RoundRectangle 14">
+                                    <Label FontFamily="MaterialIcons" FontSize="19" Text="&#xe043;" TextColor="White"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnShuffleTapped" />
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </Grid>
+                            <Label Grid.Row="1" x:Name="DailyWord" FontFamily="Bricolage" FontSize="40" FontAttributes="Bold"
+                                   TextColor="White" Margin="0,8,0,0" />
+                            <HorizontalStackLayout Grid.Row="2" Spacing="12">
+                                <Label x:Name="DailyPron" FontFamily="Onest" FontSize="13.5" TextColor="#CBD6EF" VerticalOptions="Center" />
+                                <Border x:Name="DailyCatPill" BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 999" Padding="11,5">
+                                    <Label x:Name="DailyCat" FontFamily="Onest" FontSize="11.5" FontAttributes="Bold" TextColor="White" />
+                                </Border>
+                            </HorizontalStackLayout>
+                            <Label Grid.Row="3" x:Name="DailyGloss" FontFamily="Onest" FontSize="14.5" TextColor="#DCE5F6" Margin="0,4,0,0" />
+                            <Label Grid.Row="4" x:Name="DailyDef" FontFamily="Onest" FontSize="14.5" TextColor="#F0F4FC" LineHeight="1.4" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Categories -->
+                    <Label Text="Toifalar" Style="{StaticResource SectionTitle}" Margin="20,26,20,12" />
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Padding="20,0">
+                        <HorizontalStackLayout x:Name="CategoryStack" Spacing="9" />
+                    </ScrollView>
+
+                    <!-- Recommended -->
+                    <Label Text="Tavsiya etamiz" Style="{StaticResource SectionTitle}" Margin="20,26,20,12" />
+                    <VerticalStackLayout x:Name="RecommendedStack" Padding="20,0" Spacing="9" />
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

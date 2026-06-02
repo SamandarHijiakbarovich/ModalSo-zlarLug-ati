@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ModalLugat.Pages.TestPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Style="{StaticResource PageStyle}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,12,20,8" ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Grid.Column="0" Spacing="-1" VerticalOptions="Center">
+                <Label Text="Mashq" FontFamily="Bricolage" FontSize="19" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                <Label Text="So'z ma'nosini toping" FontFamily="Onest" FontSize="11.5"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+            </VerticalStackLayout>
+            <Border Grid.Column="1" WidthRequest="42" HeightRequest="42" VerticalOptions="Center"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                    Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                    StrokeShape="RoundRectangle 14">
+                <Label FontFamily="MaterialIcons" FontSize="19" Text="&#xe5d5;" HorizontalOptions="Center" VerticalOptions="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText2}, Dark={StaticResource DarkText2}}" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRestart" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <ScrollView Grid.Row="1" Padding="20,8,20,16">
+            <Grid>
+                <!-- ===== QUIZ ===== -->
+                <VerticalStackLayout x:Name="QuizPanel" Spacing="0">
+                    <ProgressBar x:Name="Progress" ProgressColor="{StaticResource Blue}" HeightRequest="7" Margin="0,4,0,8" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="MetaLeft" Grid.Column="0" FontFamily="Onest" FontSize="12.5" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                        <Label x:Name="MetaRight" Grid.Column="1" FontFamily="Onest" FontSize="12.5" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                    </Grid>
+
+                    <Label x:Name="QuestionLabel" FontFamily="Bricolage" FontSize="16" FontAttributes="Bold" Margin="0,26,0,6"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                    <HorizontalStackLayout Spacing="10" Margin="0,0,0,22">
+                        <Label x:Name="BigWord" FontFamily="Bricolage" FontSize="40" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Border x:Name="QCatPill" StrokeThickness="0" StrokeShape="RoundRectangle 999" Padding="11,5" VerticalOptions="Center">
+                            <Label x:Name="QCatLabel" FontFamily="Onest" FontSize="11.5" FontAttributes="Bold" />
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout x:Name="OptionsStack" Spacing="11" />
+
+                    <Button x:Name="NextBtn" Clicked="OnNext" Style="{StaticResource PrimaryButton}" Margin="0,8,0,0" IsVisible="False" />
+                </VerticalStackLayout>
+
+                <!-- ===== RESULT ===== -->
+                <VerticalStackLayout x:Name="ResultPanel" IsVisible="False" Spacing="6" Padding="20,40" HorizontalOptions="Center">
+                    <Border WidthRequest="80" HeightRequest="80" BackgroundColor="{StaticResource LightBlueTint}"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 24" HorizontalOptions="Center">
+                        <Label FontFamily="MaterialIcons" FontSize="36" Text="&#xe838;" TextColor="{StaticResource Blue}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label x:Name="ScoreLabel" FontFamily="Bricolage" FontSize="46" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,12,0,0"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                    <Label x:Name="ResultTitle" FontFamily="Bricolage" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                    <Label x:Name="ResultMsg" FontFamily="Onest" FontSize="14" HorizontalTextAlignment="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                    <Button Text="Qaytadan boshlash" Clicked="OnRestart" Style="{StaticResource PrimaryButton}" Margin="0,24,0,0"
+                            BackgroundColor="{StaticResource GreenBright}" />
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ModalLugat.Pages.FavoritesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Style="{StaticResource PageStyle}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid Grid.Row="0" Padding="20,12,20,8" ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Grid.Column="0" Spacing="-1" VerticalOptions="Center">
+                <Label Text="Saqlanganlar" FontFamily="Bricolage" FontSize="19" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                <Label x:Name="HeaderSub" FontFamily="Onest" FontSize="11.5"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+            </VerticalStackLayout>
+            <Label Grid.Column="1" FontFamily="MaterialIcons" FontSize="22" Text="&#xe87d;" VerticalOptions="Center"
+                   TextColor="{StaticResource Pink}" />
+        </Grid>
+
+        <ScrollView Grid.Row="1" Padding="20,4,20,16">
+            <VerticalStackLayout Spacing="9">
+                <VerticalStackLayout x:Name="ListStack" Spacing="9" />
+
+                <!-- Empty state -->
+                <VerticalStackLayout x:Name="EmptyState" IsVisible="False" Spacing="6" Padding="30,60" HorizontalOptions="Center">
+                    <Label FontFamily="MaterialIcons" FontSize="44" Text="&#xe87e;" HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                    <Label Text="Hali saqlangan so'z yo'q" FontFamily="Bricolage" FontSize="18" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" Margin="0,12,0,0"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                    <Label Text="Yoqqan so'zni yurakcha tugmasi bilan saqlang — keyin shu yerda yodlaysiz."
+                           FontFamily="Onest" FontSize="14" HorizontalTextAlignment="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

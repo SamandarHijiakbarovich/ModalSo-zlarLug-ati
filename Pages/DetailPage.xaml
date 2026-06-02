@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ModalLugat.Pages.DetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Style="{StaticResource PageStyle}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Top bar -->
+        <Grid Grid.Row="0" Padding="18,8,18,6" ColumnDefinitions="Auto,*,Auto">
+            <Border Grid.Column="0" WidthRequest="42" HeightRequest="42"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                    Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                    StrokeShape="RoundRectangle 14">
+                <Label FontFamily="MaterialIcons" FontSize="20" Text="&#xe5c4;" HorizontalOptions="Center" VerticalOptions="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText2}, Dark={StaticResource DarkText2}}" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBack" />
+                </Border.GestureRecognizers>
+            </Border>
+            <Border Grid.Column="2" WidthRequest="42" HeightRequest="42"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                    Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                    StrokeShape="RoundRectangle 14">
+                <Label x:Name="TopHeart" FontFamily="MaterialIcons" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnToggleFav" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <!-- Body -->
+        <ScrollView Grid.Row="1" Padding="0,6,0,12">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Hero -->
+                <VerticalStackLayout Padding="22,6,22,0" Spacing="0">
+                    <Border x:Name="CatPill" StrokeThickness="0" StrokeShape="RoundRectangle 999" Padding="12,6" HorizontalOptions="Start">
+                        <Label x:Name="CatLabel" FontFamily="Onest" FontSize="12" FontAttributes="Bold" />
+                    </Border>
+                    <Label x:Name="WordLabel" FontFamily="Bricolage" FontSize="44" FontAttributes="Bold" Margin="0,16,0,6"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Label x:Name="PronLabel" FontFamily="Onest" FontSize="16" VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource LightText2}, Dark={StaticResource DarkText2}}" />
+                        <Border x:Name="AudioBtn" BackgroundColor="{StaticResource Blue}" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 999" Padding="14,9">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label FontFamily="MaterialIcons" FontSize="16" Text="&#xe050;" TextColor="White" VerticalOptions="Center" />
+                                <Label Text="Talaffuz" FontFamily="Onest" FontSize="13" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSpeak" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </HorizontalStackLayout>
+                    <Label x:Name="GlossLabel" FontFamily="Onest" FontSize="16" FontAttributes="Bold" Margin="0,14,0,0"
+                           TextColor="{StaticResource GreenBright}" />
+                </VerticalStackLayout>
+
+                <!-- Ma'nosi -->
+                <VerticalStackLayout Margin="22,20,22,0" Spacing="9">
+                    <Label Text="MA'NOSI" Style="{StaticResource Eyebrow}" />
+                    <Label x:Name="DefLabel" FontFamily="Onest" FontSize="16.5" LineHeight="1.5"
+                           TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                </VerticalStackLayout>
+
+                <!-- Misollar -->
+                <VerticalStackLayout Margin="22,20,22,0" Spacing="9">
+                    <Label Text="MISOLLAR" Style="{StaticResource Eyebrow}" />
+                    <VerticalStackLayout x:Name="ExamplesStack" Spacing="10" />
+                </VerticalStackLayout>
+
+                <!-- Sinonimlar -->
+                <VerticalStackLayout x:Name="SynSection" Margin="22,20,22,0" Spacing="9">
+                    <Label Text="SINONIMLAR" Style="{StaticResource Eyebrow}" />
+                    <FlexLayout x:Name="SynWrap" Wrap="Wrap" Direction="Row" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom CTA -->
+        <Grid Grid.Row="2" Padding="20,14,20,18" ColumnDefinitions="*,Auto" ColumnSpacing="11"
+              BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+            <Button x:Name="SaveBtn" Grid.Column="0" Clicked="OnToggleFav" Style="{StaticResource PrimaryButton}" />
+            <Border Grid.Column="1" WidthRequest="54" HeightRequest="54"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                    Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                    StrokeShape="RoundRectangle 16">
+                <Label FontFamily="MaterialIcons" FontSize="20" Text="&#xe050;" HorizontalOptions="Center" VerticalOptions="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText2}, Dark={StaticResource DarkText2}}" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSpeak" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ModalLugat.Pages.AZPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Style="{StaticResource PageStyle}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,12,20,8" ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Grid.Column="0" Spacing="-1" VerticalOptions="Center">
+                <Label x:Name="HeaderTitle" Text="Alifbo" FontFamily="Bricolage" FontSize="19" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                <Label x:Name="HeaderSub" FontFamily="Onest" FontSize="11.5"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText3}, Dark={StaticResource DarkText3}}" />
+            </VerticalStackLayout>
+            <Border x:Name="ClearBtn" Grid.Column="1" WidthRequest="42" HeightRequest="42" VerticalOptions="Center" IsVisible="False"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                    Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                    StrokeShape="RoundRectangle 14">
+                <Label FontFamily="MaterialIcons" FontSize="19" Text="&#xe5cd;" HorizontalOptions="Center" VerticalOptions="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource LightText2}, Dark={StaticResource DarkText2}}" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnClearFilter" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <ScrollView Grid.Row="1" Padding="20,4,20,16">
+            <VerticalStackLayout x:Name="ListStack" Spacing="0" />
+        </ScrollView>
+    </Grid>
+</ContentPage>
